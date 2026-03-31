@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Swiftbite – Food Delivery</title>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;600;700;800&family=Lato:wght@300;400;700&display=swap" rel="stylesheet" />
+   <link rel="stylesheet" href="web.css">
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav>
+  <div class="nav-logo">swift<span>bite</span></div>
+  <div class="nav-location">
+    <span class="pin">📍</span>
+    <span>Connaught Place, Delhi</span>
+    <span style="font-size:.7rem;opacity:.5">▼</span>
+  </div>
+  <div class="nav-links">
+    <a href="#">Home</a>
+    <a href="#">Offers</a>
+    <a href="#">Help</a>
+    <a href="#">Sign In</a>
+  </div>
+  <button class="nav-cart" onclick="toggleCart()">
+    🛒 Cart <span class="cart-count" id="navCount">0</span>
+  </button>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-content">
+    <div class="hero-badge">🚀 35-minute delivery guarantee</div>
+    <h1>Hungry? We've got you <span>covered.</span></h1>
+    <p>Order from 500+ restaurants near you. Fresh food, lightning-fast delivery, zero hassle.</p>
+    <div class="hero-search">
+      <input type="text" placeholder="Search for restaurants or dishes…" id="searchInput" oninput="filterRestaurants()" />
+      <button onclick="filterRestaurants()">Search</button>
+    </div>
+    <div class="hero-stats">
+      <div class="stat"><strong>500+</strong><span>Restaurants</span></div>
+      <div class="stat"><strong>35 min</strong><span>Avg delivery</span></div>
+      <div class="stat"><strong>4.6★</strong><span>Avg rating</span></div>
+    </div>
+  </div>
+  <div class="hero-emoji">
+    <div class="emoji-card">🍕</div>
+    <div class="emoji-card">🍣</div>
+    <div class="emoji-card">🍔</div>
+    <div class="emoji-card">🌮</div>
+    <div class="emoji-card">🍜</div>
+    <div class="emoji-card">🥗</div>
+    <div class="emoji-card">🍰</div>
+    <div class="emoji-card">☕</div>
+    <div class="emoji-card">🍩</div>
+  </div>
+</section>
+
+<!-- CATEGORIES -->
+<div class="categories">
+  <div class="cat-scroll">
+    <div class="cat-pill"><div class="cat-icon">🍕</div><span>Pizza</span></div>
+    <div class="cat-pill"><div class="cat-icon">🍔</div><span>Burgers</span></div>
+    <div class="cat-pill"><div class="cat-icon">🍱</div><span>Biryani</span></div>
+    <div class="cat-pill"><div class="cat-icon">🍜</div><span>Noodles</span></div>
+    <div class="cat-pill"><div class="cat-icon">🥗</div><span>Healthy</span></div>
+    <div class="cat-pill"><div class="cat-icon">🍣</div><span>Sushi</span></div>
+    <div class="cat-pill"><div class="cat-icon">🌮</div><span>Mexican</span></div>
+    <div class="cat-pill"><div class="cat-icon">🍛</div><span>Indian</span></div>
+    <div class="cat-pill"><div class="cat-icon">🧁</div><span>Desserts</span></div>
+    <div class="cat-pill"><div class="cat-icon">☕</div><span>Beverages</span></div>
+    <div class="cat-pill"><div class="cat-icon">🥪</div><span>Sandwiches</span></div>
+    <div class="cat-pill"><div class="cat-icon">🍦</div><span>Ice Cream</span></div>
+  </div>
+</div>
+
+<!-- OFFERS -->
+<section style="background:white; padding:40px 5%;">
+  <div class="section-header">
+    <h2>🔥 Today's Offers</h2>
+    <a href="#" class="see-all">View all →</a>
+  </div>
+  <div class="offers-row">
+    <div class="offer-card offer-1" data-emoji="🍕">
+      <h3>50% OFF up to ₹100</h3>
+      <p>On your first order today</p>
+      <div class="offer-btn">Use NEWUSER</div>
+    </div>
+    <div class="offer-card offer-2" data-emoji="🛵">
+      <h3>Free Delivery</h3>
+      <p>On orders above ₹299 all day</p>
+      <div class="offer-btn">Use FREEDEL</div>
+    </div>
+    <div class="offer-card offer-3" data-emoji="🎁">
+      <h3>Flat ₹75 OFF</h3>
+      <p>On your next 3 orders</p>
+      <div class="offer-btn">Use SUPER75</div>
+    </div>
+  </div>
+</section>
+
+<!-- RESTAURANTS -->
+<section>
+  <div class="section-header">
+    <h2>🏪 Restaurants Near You</h2>
+    <a href="#" class="see-all">See all →</a>
+  </div>
+  <div class="rest-grid" id="restaurantGrid">
+    <!-- Restaurants injected by JS -->
+  </div>
+</section>
+
+<!-- POPULAR DISHES -->
+<section style="background:white;">
+  <div class="section-header">
+    <h2>⚡ Popular Right Now</h2>
+    <a href="#" class="see-all">See all →</a>
+  </div>
+  <div class="food-grid" id="foodGrid">
+    <!-- Food cards injected by JS -->
+  </div>
+</section>
+
+<!-- FLOATING CART -->
+<div class="floating-cart" id="floatingCart">
+  <div class="cart-left">
+    <div class="cart-qty" id="cartQty">0 items</div>
+    <div class="cart-total" id="cartTotal">₹0</div>
+  </div>
+  <div class="cart-right">
+    <button class="view-cart">View Cart 🛒</button>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <div class="logo">swiftbite</div>
+      <p>Delivering happiness to your door, one meal at a time. Fresh, fast, and always delicious.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Company</h4>
+      <a href="#">About Us</a>
+      <a href="#">Careers</a>
+      <a href="#">Team</a>
+      <a href="#">Blog</a>
+    </div>
+    <div class="footer-col">
+      <h4>For Restaurants</h4>
+      <a href="#">Partner with us</a>
+      <a href="#">Apps for you</a>
+      <a href="#">Business</a>
+    </div>
+    <div class="footer-col">
+      <h4>Learn More</h4>
+      <a href="#">Privacy</a>
+      <a href="#">Security</a>
+      <a href="#">Terms</a>
+      <a href="#">Help</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2026 Swiftbite Technologies Pvt. Ltd.</span>
+    <span>Made with ❤️ for food lovers</span>
+  </div>
+</footer>
+<script src="web.js" ></script>
+<link ></link>
+</body>
+</html>
